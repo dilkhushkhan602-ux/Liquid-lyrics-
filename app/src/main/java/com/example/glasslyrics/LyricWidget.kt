@@ -10,5 +10,7 @@ class LyricWidget : AppWidgetProvider() {
         val views = RemoteViews(context.packageName, R.layout.widget_lyrics)
         views.setTextViewText(R.id.lyric, "Play a song to see lyrics")
         manager.updateAppWidget(ids, views)
+        // If the music service is already running, let it redraw right away.
+        LyricsState.onSettingsChanged?.invoke()
     }
 }
